@@ -1,0 +1,711 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="manifest" href="manifest.json">
+<meta name="theme-color" content="#d9480f">
+<link rel="apple-touch-icon" href="icons/icon-180.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="國文刷題">
+<title>會考國文刷題本｜淡水國中廖老師製作</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@500;700&family=Noto+Sans+TC:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: 安靜、可靠的考前工具，像一本好用的試題本，不吵不鬧
+   IDEA: 會考試題本＋電腦答案卡——練習就是在答案卡上一格格劃記
+   PICTURE: 首頁一張 5 年 × 42 題的答案卡，對錯一眼看完
+   COLOUR and TYPE: 紙白底、答案卡朱紅格線、2B 鉛筆石墨色；題文用明體，介面用黑體
+   LAYOUT: 單欄閱讀為主，寬螢幕時答案卡與弱點表並排，手機上依序堆疊 */
+:root{color-scheme:light dark;--bg:light-dark(#fbfaf7,#16171a);--paper:light-dark(#fff,#1e2024);--ink:light-dark(#1d1f23,#e9e7e2);--mute:light-dark(#6b6f76,#a3a6ad);--line:light-dark(#e6ded3,#33363c);--card:light-dark(#d9480f,#ff7a45);--card2:light-dark(#fde8dc,#3a2419);--lead:light-dark(#2f3237,#d7d9dd);--ok:light-dark(#2f7d4f,#5fc58a);--hi:light-dark(#ffe866,#6b5a10);--oA:light-dark(#ffe066,#6b5a10);--oB:light-dark(#a5d8ff,#1c4f7a);--oC:light-dark(#ffc2dc,#7a2550);--oD:light-dark(#b2f2bb,#22603a);--oG:light-dark(#e9e2d6,#44403a);--bad:light-dark(#c92a2a,#ff6b6b);--serif:"Noto Serif TC","Songti TC","PMingLiU",serif;--sans:"Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.65 var(--sans);overflow-x:clip}
+button{font:inherit;color:inherit;cursor:pointer}
+button:focus-visible,a:focus-visible,select:focus-visible{outline:3px solid var(--card);outline-offset:2px}
+.wrap{max-width:1080px;margin:0 auto;padding:0 max(4vw,14px)}
+h1,h2,h3{font-family:var(--serif);line-height:1.15;margin:0;text-wrap:balance}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+header{border-bottom:2px solid var(--card);background:var(--paper)}
+.top{display:flex;align-items:center;gap:12px;flex-wrap:wrap;padding-block:12px}
+.brand{font-family:var(--serif);font-weight:700;font-size:20px;margin-right:auto;display:flex;align-items:center;gap:10px}
+.brand .by{display:block;font:500 13px/1.2 var(--sans);color:var(--mute);letter-spacing:.02em;margin-top:2px}
+.brand i{display:inline-grid;place-items:center;width:30px;height:30px;border:2px solid var(--card);color:var(--card);border-radius:50%;font-style:normal;font-size:15px}
+nav{display:flex;gap:4px;flex-wrap:wrap}
+@media(max-width:600px){.brand{font-size:18px}nav{flex-wrap:nowrap;overflow-x:auto;width:100%;scrollbar-width:none}nav a{padding:8px 12px;font-size:15px}}
+nav a{white-space:nowrap;padding:9px 14px;border-radius:999px;text-decoration:none;color:var(--ink);font-weight:500;min-height:44px;display:inline-flex;align-items:center}
+nav a.on{background:var(--card);color:#fff}
+</style>
+<header><div class="wrap top">
+  <div class="brand"><i>國</i><span>會考國文刷題本<small class="by">淡水國中廖老師製作</small></span></div>
+  <nav id="nav">
+    <a href="#home">總覽</a><a href="#daily">每日五題</a><a href="#practice">題型練習</a><a href="#exam">整卷模擬</a><a href="#review">錯題本</a>
+  </nav>
+</div></header>
+
+<style>
+main{padding-block:clamp(20px,4vw,44px) 60px}
+.view{display:none}.view.on{display:block}
+.lead{color:var(--mute);margin:8px 0 0;max-width:62ch}
+.inapp{margin-top:16px;padding:12px 16px;border-radius:10px;background:var(--bad);color:#fff;font-size:15px;line-height:1.7}
+.howto{margin-top:16px;background:var(--paper);border:1px solid var(--line);border-left:4px solid var(--card);border-radius:10px;padding:4px 16px 12px;max-width:760px}
+.howto summary{cursor:pointer;font-weight:700;padding:8px 0;min-height:40px;color:var(--card)}
+.howto ol{margin:4px 0 10px;padding-left:1.3em;line-height:1.8;font-size:15px}
+.howto li{margin-bottom:6px}.howto .os{display:block;color:var(--mute)}
+.howto .k{display:inline-block;border:1.5px solid var(--line);border-radius:6px;padding:0 6px;margin:0 2px;font-weight:700;color:var(--ink)}
+.howto:not([open]){padding-bottom:4px}.howto:not([open]) summary{font-weight:500}
+.koujue{margin-top:16px;max-width:760px;background:var(--paper);border:1px solid var(--line);border-radius:10px;padding:14px 16px}
+.koujue h2{font-size:20px;margin:0}.koujue .note{margin:4px 0 10px}
+.koujue table{width:100%;border-collapse:collapse;font-size:15px}
+.koujue th{text-align:left;font-size:13px;color:var(--mute);font-weight:500;border-bottom:1.5px solid var(--line);padding:6px 8px}
+.koujue td{padding:9px 8px;border-bottom:1px solid var(--line);vertical-align:top;line-height:1.6}
+.koujue td:first-child{white-space:nowrap;font-weight:700;color:var(--card);width:7.5em}
+.koujue b{color:var(--ink)}
+.bk{margin-top:16px}.bk textarea{width:100%;font:14px/1.5 ui-monospace,Menlo,Consolas,monospace;padding:10px;border:1.5px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink);word-break:break-all}
+.hero{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:28px;align-items:start;margin-top:22px}
+@media(max-width:820px){.hero{grid-template-columns:minmax(0,1fr)}}
+.sheet{background:var(--paper);border:1px solid var(--line);border-radius:10px;padding:18px 16px}
+.sheet h3{font-size:15px;font-family:var(--sans);color:var(--card);margin-bottom:10px;font-weight:700}
+.row{display:grid;grid-template-columns:44px minmax(0,1fr);align-items:center;gap:6px;margin:6px 0}
+.row b{font-size:13px;color:var(--card);font-weight:700}
+.dots{display:grid;grid-template-columns:repeat(21,minmax(0,1fr));gap:3px}
+.dot{aspect-ratio:1;border:1.5px solid var(--card);border-radius:50%;background:transparent;padding:0;opacity:.55}
+.dot.ok{background:var(--lead);border-color:var(--lead);opacity:1}
+.dot.bad{background:var(--bad);border-color:var(--bad);opacity:1}
+.legend{display:flex;gap:16px;flex-wrap:wrap;font-size:13px;color:var(--mute);margin-top:12px}
+.legend span::before{content:"";display:inline-block;width:11px;height:11px;border-radius:50%;margin-right:6px;vertical-align:-1px;border:1.5px solid var(--card)}
+.legend .l2::before{background:var(--lead);border-color:var(--lead)}.legend .l3::before{background:var(--bad);border-color:var(--bad)}
+.kpis{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-bottom:16px}
+.kpi{background:var(--card2);border-radius:10px;padding:12px}
+.kpi div{font-size:clamp(24px,4vw,32px);font-weight:700;font-family:var(--serif);line-height:1.1}
+.kpi small{color:var(--mute);font-size:13px}
+.bars .b{display:grid;grid-template-columns:6.2em minmax(0,1fr) 4.2em;gap:8px;align-items:center;font-size:14px;margin:7px 0}
+.track{height:10px;background:var(--line);border-radius:6px;overflow:hidden}
+.track i{display:block;height:100%;background:var(--lead);border-radius:6px}
+.track i.weak{background:var(--bad)}
+.bars .num{text-align:right;color:var(--mute);white-space:nowrap;font-variant-numeric:tabular-nums}
+.btn{text-decoration:none;display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:10px 18px;border-radius:999px;border:1.5px solid var(--ink);background:transparent;font-weight:700}
+.btn.pri{background:var(--card);border-color:var(--card);color:#fff}
+.btn:disabled{opacity:.4;cursor:default}
+.acts{display:flex;gap:10px;flex-wrap:wrap;margin-top:18px}
+.note{font-size:13px;color:var(--mute)}
+</style>
+<main class="wrap">
+
+<section class="view" id="v-home">
+  <h1 style="font-size:clamp(28px,4.5vw,44px)">111～115 年會考國文，210 題一張答案卡</h1>
+  <p class="lead">每一格是一題。做過的題目會劃上：深色是答對，紅色是答錯。弱點題型會在右邊亮紅燈，每日五題會優先幫你補。</p>
+  <div class="inapp" id="noStore" hidden><b>這台裝置不能自動保存作答紀錄，關掉網頁紀錄就會消失。</b><br>練習完請按「備份進度」，把進度碼存起來，下次貼上就能接著寫。<br><button class="btn sm" id="goBk" style="margin-top:8px;background:#fff;color:var(--bad);border-color:#fff">前往備份 ↓</button></div>
+  <div class="inapp" id="inapp" hidden><b>你現在是從 LINE 開的，作答紀錄可能不會保存。</b><br>請點右上角「⋯」或「⋮」，選「用瀏覽器開啟」（iPhone 是「在 Safari 中開啟」）。</div>
+  <details class="howto" id="howto" open>
+    <summary>使用前看一下（2 點）</summary>
+    <ol>
+      <li><b>紀錄會自動存在這支手機。</b>換手機或清除瀏覽資料前，先按「備份進度」，把進度碼存到 LINE 的 Keep；到新手機按「還原進度」貼上就好。不要用無痕模式。</li>
+      <li><b>加到主畫面，變成 App，沒網路也能刷題：</b>
+        <span class="os">iPhone（Safari）：按下方「分享」<span class="k">□↑</span> →「加入主畫面」</span>
+        <span class="os">Android（Chrome）：按右上角 <span class="k">⋮</span> →「加到主畫面」</span></li>
+    </ol>
+    <button class="btn sm" id="howtoOk">知道了，收起</button>
+  </details>
+  <div class="koujue">
+    <h2>找答案口訣</h2>
+    <p class="note">整理自 111～115 年會考：正解證據在文章裡的位置。</p>
+    <table class="stack">
+      <thead><tr><th>文本</th><th>怎麼找答案</th></tr></thead>
+      <tbody>
+        <tr><td>白話文問主旨</td><td>先看<b>最後一段、最後一句</b>（約四分之三在最後一句）</td></tr>
+        <tr><td>文言單題短文</td><td>先看<b>最後兩句</b>，寓意和作者評論多半在結尾（約四分之三）</td></tr>
+        <tr><td>文言題組長文</td><td>每題各考一段，回原文找對應段落</td></tr>
+        <tr><td>詩詞</td><td>先讀懂<b>最後一句的情感</b>，再拿它檢查每個選項</td></tr>
+        <tr><td>細節題</td><td>答案哪裡都可能，<b>一定要回原文找證據</b></td></tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="hero">
+    <div class="sheet"><h3>我的答案卡</h3><div id="grid"></div>
+      <div class="legend"><span>未作答</span><span class="l2">答對</span><span class="l3">答錯</span></div>
+      <p class="note" style="margin:8px 0 0">點任何一格就能直接練那一題。</p></div>
+    <div>
+      <div class="kpis" id="kpis"></div>
+      <div class="sheet"><h3>各題型正確率</h3><div class="bars" id="bars"></div>
+        <p class="note" id="weakmsg" style="margin:10px 0 0"></p></div>
+      <div class="acts"><a class="btn pri" href="#daily">開始今天的五題</a><button class="btn" id="copySum">複製學習摘要給老師</button></div>
+      <div class="sheet bk" id="bk">
+        <h3>進度碼（換裝置、紀錄不見時用）</h3>
+        <p class="note" id="bkState" style="margin:0 0 10px"></p>
+        <div class="acts" style="margin-top:0"><button class="btn pri sm" id="bkMake">備份進度</button><button class="btn sm" id="bkOpen">還原進度</button></div>
+        <div id="bkOut" hidden><p class="note" id="bkMsg"></p><textarea id="bkCode" rows="4" readonly></textarea></div>
+        <div id="bkIn" hidden><p class="note">把之前存的進度碼貼在下面：</p><textarea id="bkPaste" rows="4" placeholder="KG1.開頭的一串字"></textarea>
+          <div class="acts" style="margin-top:8px"><button class="btn pri sm" id="bkGo">還原</button></div><p class="note" id="bkRes"></p></div>
+      </div>
+      <p class="note" id="copyMsg"></p>
+    </div>
+  </div>
+</section>
+
+<style>
+.filters{display:grid;gap:14px;background:var(--paper);border:1px solid var(--line);border-radius:10px;padding:16px;margin-top:18px}
+.fl{display:grid;grid-template-columns:4.5em minmax(0,1fr);gap:8px;align-items:start}
+.fl>span{font-weight:700;font-size:14px;padding-top:9px}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chip{border:1.5px solid var(--line);background:var(--bg);border-radius:999px;padding:7px 13px;font-size:14px;min-height:40px}
+.chip.on{border-color:var(--card);background:var(--card2);color:var(--card);font-weight:700}
+.chip small{color:var(--mute);margin-left:4px;font-weight:400}
+.tip{margin-top:14px;padding:12px 14px;border-left:4px solid var(--card);background:var(--card2);border-radius:0 8px 8px 0;font-size:15px}
+.tip b{color:var(--card)}
+</style>
+<section class="view" id="v-practice">
+  <h1 style="font-size:clamp(26px,4vw,38px)">題型練習</h1>
+  <p class="lead">一次只練一種題型，最容易看出自己是哪一步出錯。先選題型，再按開始。</p>
+  <div class="filters">
+    <div class="fl"><span>題型</span><div class="chips" id="fType"></div></div>
+    <div class="fl"><span>年份</span><div class="chips" id="fYear"></div></div>
+    <div class="fl"><span>範圍</span><div class="chips" id="fScope"></div></div>
+    <div class="fl"><span>順序</span><div class="chips" id="fOrder"></div></div>
+  </div>
+  <div id="ptip"></div>
+  <div class="acts"><button class="btn pri" id="startP">開始練習</button><span class="note" id="pcount" style="align-self:center"></span></div>
+</section>
+
+<section class="view" id="v-daily">
+  <h1 style="font-size:clamp(26px,4vw,38px)">每日五題</h1>
+  <p class="lead">先排「該複習的錯題」（間隔 1、3、7、14 天再出現一次），再從你最弱的題型挑沒做過的題目。每天五題，大約十分鐘。</p>
+  <div class="sheet" style="margin-top:18px"><h3>今天的題目</h3><div id="dlist" class="note"></div></div>
+  <div class="acts"><button class="btn pri" id="startD">開始</button></div>
+</section>
+
+<section class="view" id="v-exam">
+  <h1 style="font-size:clamp(26px,4vw,38px)">整卷模擬</h1>
+  <p class="lead">照會考規格：42 題、70 分鐘、交卷前不看答案。交卷後會換算答對題數並估計等級，再一題題看詳解。</p>
+  <div class="sheet" style="margin-top:18px"><h3>選一年</h3><div class="chips" id="eYear"></div>
+  <p class="note" style="margin:12px 0 0">等級是用 115 年的對照表估計（答對 40 題以上 A++、36 題以上 A、17 題以上 B），每年門檻會差一兩題，僅供參考。</p></div>
+</section>
+
+<section class="view" id="v-review">
+  <h1 style="font-size:clamp(26px,4vw,38px)">錯題本</h1>
+  <p class="lead">錯題依「錯因」分類，不要依題號。看哪一類最多，就知道下一步該練什麼。</p>
+  <div class="sheet" style="margin-top:18px"><h3>依錯因</h3><div class="bars" id="rbars"></div></div>
+  <div class="filters"><div class="fl"><span>篩選</span><div class="chips" id="rFilter"></div></div></div>
+  <div id="rlist" style="margin-top:14px"></div>
+  <div class="acts"><button class="btn pri" id="startR">重練這些錯題</button></div>
+</section>
+
+<style>
+.qhead{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;font-size:14px;color:var(--mute)}
+.qhead .tag{color:var(--card);border:1.5px solid var(--card);border-radius:999px;padding:2px 10px;font-weight:700}
+.qhead .prog{margin-left:auto;font-variant-numeric:tabular-nums}
+.timer{font-weight:700;color:var(--ink);font-variant-numeric:tabular-nums}
+.passage{margin-top:14px;background:var(--paper);border:1px solid var(--line);border-radius:10px}
+.passage summary{padding:12px 16px;font-weight:700;cursor:pointer;min-height:44px}
+.passage .pt{padding:0 18px 16px}
+.txt{font-family:var(--serif);font-size:17.5px;line-height:1.9;white-space:pre-wrap;overflow-wrap:anywhere}
+.qbox{margin-top:14px;background:var(--paper);border:1px solid var(--line);border-radius:10px;padding:18px}
+.qbox img,.pt img,.exp img{display:block;max-width:100%;height:auto;margin:12px auto;border-radius:6px;background:#fff}
+mark.neg{background:none;color:var(--bad);font-weight:700;text-decoration:underline 2px;text-underline-offset:4px}
+.opts{display:flex;gap:14px;flex-wrap:wrap;margin-top:18px;justify-content:center}
+.opt{width:64px;height:64px;border-radius:50%;border:2.5px solid var(--card);background:var(--paper);font-size:22px;font-weight:700;color:var(--card)}
+.opt.pick{background:var(--lead);border-color:var(--lead);color:var(--paper)}
+.opt.right{background:var(--ok);border-color:var(--ok);color:#fff}
+.opt.wrong{background:var(--bad);border-color:var(--bad);color:#fff}
+mark.ev{background:linear-gradient(transparent 30%,var(--c,var(--hi)) 30%,var(--c,var(--hi)) 94%,transparent 94%);color:inherit;padding:0 1px;border-radius:2px;scroll-margin:120px}
+mark.ev.flash{animation:fl 1.2s ease 2}@keyframes fl{50%{background:var(--card);color:#fff}}
+.evq{display:inline;border:0;padding:0 2px;margin:0;background:var(--c,var(--hi));-webkit-box-decoration-break:clone;box-decoration-break:clone;border-radius:3px;font:inherit;color:inherit;text-decoration:underline dotted 1.5px;text-underline-offset:4px;cursor:pointer;line-height:inherit;white-space:inherit}
+.evq::after{content:' ↑';font-size:.8em;color:var(--card)}
+mark.ev.ans{background:var(--c);font-weight:700;padding:1px 2px;border-radius:3px;-webkit-box-decoration-break:clone;box-decoration-break:clone}
+.optans{background:var(--c);font-weight:700;border-radius:4px;padding:1px 3px;-webkit-box-decoration-break:clone;box-decoration-break:clone;outline:2px solid color-mix(in srgb,var(--ok) 55%,transparent)}
+.manev{margin-top:10px;padding-top:10px;border-top:1px dashed color-mix(in srgb,var(--card) 45%,transparent);font-size:16px;line-height:1.9}
+.oA{--c:var(--oA)}.oB{--c:var(--oB)}.oC{--c:var(--oC)}.oD{--c:var(--oD)}.oG{--c:var(--oG)}
+.evq{background:var(--c,var(--hi))}
+sup.ol{font:700 11px var(--sans);background:var(--c);border:1px solid color-mix(in srgb,var(--ink) 35%,transparent);border-radius:4px;padding:0 4px;margin-right:2px;vertical-align:4px}
+.ob{font-family:var(--sans);font-weight:700;background:var(--c);border-radius:4px;padding:0 3px}
+.evleg{display:flex;flex-wrap:wrap;gap:6px;align-items:center;font-size:13px;margin:0 0 10px}
+.evleg button{min-height:34px;border:1.5px solid var(--line);border-radius:999px;padding:3px 12px;background:var(--c,var(--paper));font-weight:700}
+.evleg button.on{outline:2.5px solid var(--ink);outline-offset:1px}
+.trick{margin-top:14px;padding:14px 16px;border:2px solid var(--card);border-radius:12px;background:var(--paper)}
+.trick h4{margin:0 0 8px;font:700 16px var(--sans);color:var(--card)}
+.trick ul{margin:0;padding-left:1.2em;line-height:1.9}.trick b{color:var(--card)}
+.punc{margin-top:14px;padding:14px 16px;border:2px solid #2f7fb5;border-radius:12px;background:var(--paper)}
+.punc h4{margin:0 0 10px;font:700 16px var(--sans);color:#2f7fb5}
+.punc figure{margin:0 0 14px}.punc figcaption{font-size:15px;line-height:1.7;margin-bottom:6px}.punc figcaption span{color:var(--mute)}
+.punc img{width:100%;border-radius:8px;margin:0}.punc ul{margin:0;padding-left:1.2em;line-height:1.9}
+.ul{text-decoration:underline 1.5px;text-underline-offset:5px}
+.kjbox{margin-top:10px;padding:10px 12px;border-radius:10px;background:var(--paper);border:1px solid var(--line);font-size:14.5px}
+.kjh{display:block;color:var(--card);margin-bottom:4px}
+.kjr{display:grid;grid-template-columns:7.2em minmax(0,1fr);gap:8px;padding:5px 6px;border-radius:6px;color:var(--mute);line-height:1.6}
+.kjr span:first-child{font-weight:700}.kjr b{font-weight:700}
+.kjr.on{background:var(--card2);color:var(--ink)}.kjr.on span:first-child{color:var(--card)}
+.kjr.wy{grid-template-columns:10.5em minmax(0,1fr)}
+.six{margin:8px 0 0;padding-top:8px;border-top:1px dashed var(--line);font-size:14px;line-height:1.8;color:var(--mute)}.six b{color:var(--card)}
+@media(max-width:520px){.kjr,.kjr.wy{grid-template-columns:minmax(0,1fr);gap:0}}
+.evn{background:var(--hi);border-radius:3px;padding:0 2px}
+.evnote{font-size:13px;color:var(--mute);margin:8px 0 0}
+.evtog{float:right;font-size:13px;border:1.5px solid var(--line);background:var(--paper);border-radius:999px;padding:4px 12px;min-height:36px;margin:-4px 0 6px 8px}
+.duo{margin-top:16px;border-top:1px dashed color-mix(in srgb,var(--card) 45%,transparent);padding-top:12px}
+.duohd{display:flex;flex-wrap:wrap;gap:6px 12px;align-items:center;margin-bottom:8px}
+.duohd b{font-family:var(--serif);font-size:16px}
+.sm{min-height:36px;padding:4px 14px;font-size:14px;border-width:1.5px}
+.pair{padding:8px 10px;border-radius:8px;margin:4px 0;background:color-mix(in srgb,var(--paper) 70%,transparent)}
+.pair.flash{animation:fl2 1.2s ease 2}@keyframes fl2{50%{background:var(--card2);box-shadow:0 0 0 2px var(--card)}}
+.po{font-family:var(--serif);font-size:17px;line-height:1.8}
+.pt2{border:0;background:none;color:var(--card);font-weight:700;font-size:14px;padding:4px 0;min-height:32px}
+.pw{font-size:15px;line-height:1.75;color:var(--ink);border-left:3px solid var(--card);padding:2px 0 2px 10px;margin-top:2px}
+mark.ev{cursor:pointer}
+.gl{text-decoration:underline dotted 2px var(--card);text-underline-offset:5px;cursor:help}
+.gpop{position:absolute;z-index:8;max-width:260px;background:var(--ink);color:var(--paper);font:14px/1.5 var(--sans);padding:8px 12px;border-radius:8px;box-shadow:0 6px 18px rgba(0,0,0,.25)}
+.res{margin-top:16px;font-size:18px;font-weight:700}
+.res.ok{color:var(--ok)}.res.bad{color:var(--bad)}
+.exp{margin-top:10px;padding:16px;border-radius:10px;background:var(--card2)}
+.exp .txt{font-size:16px;line-height:1.85}
+.tb{margin-top:8px;font-size:13px;color:var(--mute)}
+.why{margin-top:14px}.why p{margin:0 0 8px;font-weight:700}
+.sheetnav{display:grid;grid-template-columns:repeat(14,minmax(0,1fr));gap:5px;margin-top:20px}
+.sheetnav button{aspect-ratio:1;border:1.5px solid var(--card);border-radius:50%;background:var(--paper);font-size:11px;padding:0;color:var(--card)}
+.sheetnav button.done{background:var(--lead);border-color:var(--lead);color:var(--paper)}
+.sheetnav button.cur{outline:3px solid var(--card);outline-offset:1px}
+@media(max-width:520px){.sheetnav{grid-template-columns:repeat(7,minmax(0,1fr))}.opt{width:58px;height:58px}}
+.score{font-family:var(--serif);font-size:clamp(40px,8vw,64px);font-weight:700;line-height:1}
+.rl{display:grid;gap:8px}
+.ri{display:grid;grid-template-columns:5.5em minmax(0,1fr) auto;gap:10px;align-items:center;background:var(--paper);border:1px solid var(--line);border-radius:8px;padding:10px 12px;font-size:14px;text-align:left}
+.ri .rs{color:var(--bad);font-size:13px;white-space:nowrap}
+.zoom{position:fixed;inset:0;background:rgba(0,0,0,.85);display:none;place-items:center;z-index:9;padding:12px;overflow:auto}.zoom.on{display:grid}.zoom img{max-width:none;width:min(1100px,200vw);background:#fff;border-radius:6px}.zoom button{position:fixed;top:12px;right:12px;min-height:44px;min-width:44px;border-radius:999px;border:0;background:#fff;color:#111;font-weight:700;padding:0 16px}
+.qbox img,.pt img{cursor:zoom-in}
+.empty{padding:28px;text-align:center;color:var(--mute);background:var(--paper);border:1px dashed var(--line);border-radius:10px}
+</style>
+<section class="view" id="v-quiz"><div id="quiz"></div></section>
+<div class="zoom" id="zoom" role="dialog" aria-label="放大圖片"><button id="zclose">關閉</button><img alt="放大的題目附圖"></div>
+
+<p class="note" style="margin-top:40px">題目、答案與詳解整理自 111～115 年會考國文試題解析簡報；112、113 年答案已與心測中心公告核對。作答紀錄存在這台裝置的瀏覽器裡，不會上傳。</p>
+</main>
+
+<script>
+{
+const TYPES=['字音字形','詞語成語','字體六書','應用文','標點語病','文言文','古典詩詞曲','圖表實用','跨文本對讀','白話閱讀'];
+const YEARS=['111','112','113','114','115'];
+const REASONS=['詞義不懂','沒回原文找證據','題幹看錯','過度推論','時間不夠','用猜的'];
+const TIPS={
+'字音字形':'把錯過的字抄進小卡，每天抽 5 張。破音字要連「詞」一起記，例如「引吭」高歌、悶不「吭」聲。',
+'詞語成語':'先判斷語境要「褒」還是「貶」、說人還是說事，再看成語本義。望文生義是最大陷阱。',
+'字體六書':'字體順序背一次就好：甲骨→金文→小篆→隸書→楷書（行草穿插）。六書看「有沒有聲符」先分形聲。',
+'應用文':'題辭先分場合：醫界、教育、商店開業、競選、喜慶、喪事。謙詞稱自己，敬詞稱對方，「令」敬「家」謙。',
+'標點語病':'標點題先找句子語氣：問句、停頓、說明（冒號、破折號）。語病題念出來，兩個關聯詞要成對。',
+'文言文':'單題短文先看最後兩句，寓意和作者評論多半在結尾（五年考題約四分之三）；題組長文每題各考一段，回原文找對應段落。人物多時在旁邊寫「誰對誰做了什麼」，省略的主語要自己補回去。',
+'古典詩詞曲':'先讀懂最後一句的情感，再拿它檢查每個選項有沒有把情感說錯。先看題目、作者、注釋抓情境；兩首比較時，各寫一句「寫了什麼、感覺如何」。',
+'圖表實用':'先看標題、單位、圖例和註腳，再看數字。選項裡的「一定、全部、只有」常常超過圖表能證明的範圍。',
+'跨文本對讀':'甲、乙各寫一句摘要，再找「相同」和「不同」。題目問共同點時，要兩篇都找得到證據才算。細節題答案哪裡都可能，一定要回原文找證據。',
+'白話閱讀':'問主旨先看最後一段、最後一句；問細節答案哪裡都可能，一定要回原文找一句證據。說了一半、多推一步、偷換主角，是三種最常見的錯誤選項。'};
+const TRICK=`<div class="trick"><h4>老師的絕招：三種生物認書體</h4><ul>
+<li><b>小篆</b>像<b>蚯蚓</b>：線條圓圓彎彎、粗細一樣，像蚯蚓撞來撞去</li>
+<li><b>隸書</b>是<b>蠶頭燕尾</b>：起筆像蠶頭、收筆像燕子尾巴往上挑，很厲害</li>
+<li><b>楷書</b>：整張考卷都是楷書</li>
+<li><b>草書</b>：全部看不懂</li>
+<li><b>行書</b>：一半看得懂，一半看不懂</li></ul></div>`;
+const isScript=q=>q.t==='字體六書'&&/篆|隸|楷|行書|草書|書體|字體|刻石|石經/.test(q.q||'')&&!/造字|六書|象形|指事|會意|形聲/.test(q.q||'');
+const PUNC=[
+{k:'逗號',f:'comma',n:'甩尾巴換氣的小蝌蚪',s:'小蝌蚪，甩尾巴，喘口氣再繼續講。'},
+{k:'句號',f:'period',n:'吃飽睡覺的小湯圓',s:'小湯圓，圓又圓，話講完了站後邊。'},
+{k:'頓號',f:'dun',n:'排隊點名的小瓜子',s:'小瓜子，排好隊，同類朋友不插隊。'},
+{k:'分號',f:'semi',n:'頂著皮球的小海豹',s:'小海豹，頂皮球，雙胞胎句子站兩頭。'},
+{k:'問號',f:'question',n:'歪著頭聽的妙妙耳',s:'大耳朵，歪著頭，滿腦問題問不休。'},
+{k:'驚嘆號',f:'exclaim',n:'威力十足的魔法棒',s:'魔法棒，往下點，大聲驚呼最顯眼。'},
+{k:'冒號',f:'colon',n:'打開寶箱的雙重鈕扣',s:'兩顆扣，排上下，解開就要聽人話。'},
+{k:'引號',f:'quote',n:'保護聲音的傳聲盒',s:'小方角，對對看，誰說的話往裡放。'},
+{k:'夾注號',f:'paren',n:'說悄悄話的雙手掌',s:'雙手掌，遮嘴巴，偷偷補充悄悄話。'},
+{k:'破折號',f:'dash',n:'變魔術的長拉索',s:'長拉索，拉長音，拉開布幕有驚喜。'},
+{k:'刪節號',f:'ellipsis',n:'鑽進草叢的六節毛毛蟲',s:'六點毛毛蟲，爬呀爬，話沒說完交給牠。'},
+{k:'書名號',f:'book',n:'捧著故事的波浪飛毯',s:'雙書衣，波浪毯，書名歌名裡面躺。'},
+{k:'專名號',f:'proper',n:'專屬貴賓的紅地毯',s:'長地毯，平平鋪，人名地名站得住。'},
+{k:'間隔號',f:'dot',n:'牽起名字的友誼珍珠',s:'小珍珠，掛半空，外國名字牽手中。'},
+{k:'連接號',f:'link',n:'連接起點與終點的彩虹橋',s:'小短橋，連兩端，時間地點一線穿。'}];
+function puncFor(q){const t=(q.q||'')+(q.e||'').replace(/括號/g,'夾注號');let L=PUNC.filter(p=>t.includes(p.k));
+  if(q.id==='115-5')L=['破折號','頓號','問號','刪節號'].map(k=>PUNC.find(p=>p.k===k));
+  if(q.id==='114-12')L=['冒號','逗號'].map(k=>PUNC.find(p=>p.k===k));
+  const stem=(q.q||'').match(/標點符號中的(\S{1,3}號)/);if(stem)L.sort((a,b)=>(b.k===stem[1])-(a.k===stem[1]));return L}
+const puncBox=L=>L.length?`<div class="punc"><h4>老師講義：標點符號王國</h4>${L.map(p=>`<figure><figcaption><b>${p.k}</b>：${p.n}<br><span>口訣：${p.s}</span></figcaption><img src="punc/${p.f}.jpg" alt="${p.k}講義頁" loading="lazy"></figure>`).join('')}<p class="note" style="margin:4px 0 0">點圖片可以放大。</p></div>`:'';
+const KJ=[['白話文問主旨','先看<b>最後一段、最後一句</b>（約四分之三在最後一句）'],
+['文言單題短文','先看<b>最後兩句</b>，寓意和作者評論多半在結尾（約四分之三）'],
+['文言題組長文','每題各考一段，回原文找對應段落'],
+['詩詞','先讀懂<b>最後一句的情感</b>，再拿它檢查每個選項'],
+['細節題','答案哪裡都可能，<b>一定要回原文找證據</b>']];
+const KJT=['白話閱讀','文言文','古典詩詞曲','跨文本對讀','圖表實用'];
+const MAINQ=/主旨|寓意|意旨|想法|觀點|用意|最想|啟示|旨在|目的|態度|道理|體悟|感悟|寄寓|告訴|心境|心情|感受|涵義|意涵|情感|情懷|抒發|感慨/;
+function kjRow(q){const t=q.q||'',m=t.search(/[（(]A[)）]/),h=(m>0?t.slice(0,m):t).trimEnd(),st=Math.max(h.lastIndexOf('。',h.length-2),h.lastIndexOf('」',h.length-2),h.lastIndexOf('\n',h.length-2))+1,stem=h.slice(st);
+  if(q.t==='白話閱讀')return MAINQ.test(stem)?['白話文問主旨']:['細節題'];
+  if(q.t==='文言文')return q.g?['文言題組長文']:['文言單題短文'];
+  if(q.t==='古典詩詞曲')return ['詩詞'];return ['細節題']}
+const kjByType={'白話閱讀':['白話文問主旨','細節題'],'文言文':['文言單題短文','文言題組長文'],'古典詩詞曲':['詩詞'],'跨文本對讀':['細節題'],'圖表實用':['細節題']};
+const kjBox=(on,label)=>`<div class="kjbox"><b class="kjh">找答案口訣${label?'・'+label:''}</b>${KJ.map(([k,v])=>`<div class="kjr ${on.includes(k)?'on':''}"><span>${k}</span><span>${v}</span></div>`).join('')}</div>`;
+const WY=[['①','先看題目和選項','白話選項就是翻譯提示，先知道要找什麼'],
+['②','圈人、補主詞','在旁邊寫「誰對誰做了什麼」，省略的主語補回去'],
+['③','六字訣讀難句','留、刪、換、調、補、猜'],
+['④','找結尾','單題短文先看<b>最後兩句</b>（寓意、作者評論多在結尾）；題組長文回對應段落'],
+['⑤','選項回原文對證據','小心以偏概全、多推一步']];
+const SIX='<b>六字訣</b>：留（抄下關鍵句）・刪（刪去不影響句意的字）・換（古字換成現代說法）・調（倒裝句調回正常語序）・補（補上省略的主語）・猜（用偏旁或常見詞推字義）';
+function wySteps(q){const t=q.q||'',m=t.search(/[（(]A[)）]/),h=(m>0?t.slice(0,m):t).trimEnd(),st=Math.max(h.lastIndexOf('。',h.length-2),h.lastIndexOf('」',h.length-2),h.lastIndexOf('\n',h.length-2))+1,s=h.slice(st),o=new Set();
+  o.add(q.g?'①':'④');
+  if(/人物|誰|主語|指的是|關係|身分|角色|對象/.test(s))o.add('②');
+  if(/字義|意義|解釋|意思|替換|當動詞/.test(s))o.add('③');
+  if(/最不|錯誤|無法|不恰當|不正確|不包含/.test(s)||o.size<2)o.add('⑤');
+  return [...o]}
+const wyBox=(on,full)=>`<div class="kjbox"><b class="kjh">文言文破解五步驟${on.length?'・這題的關鍵步驟亮起來':''}</b>${WY.map(([n,k,v])=>`<div class="kjr wy ${on.includes(n)?'on':''}"><span>${n} ${k}</span><span>${v}</span></div>`).join('')}<p class="six">${SIX}</p></div>`;
+const NEG=/(最不(?:恰當|可能|正確|適合|符合|能)?|錯誤|不恰當|不正確|不包含|無法說明|無法|不會|不屬於|有語病|不適合)/g;
+const $=s=>document.querySelector(s);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const DAY=864e5, BOX=[1,3,7,14];
+let D=[],BY={},S={a:{},days:[]};
+try{S=Object.assign(S,JSON.parse(localStorage.getItem('kk-gw-v1')||'{}'))}catch(e){}
+const save=()=>{try{localStorage.setItem('kk-gw-v1',JSON.stringify(S))}catch(e){}};
+const today=()=>{const d=new Date();return d.getFullYear()+'-'+(d.getMonth()+1)+'-'+d.getDate()};
+
+function record(id,pick,reasonKeep){
+  const q=BY[id],ok=pick===q.a,r=S.a[id]||{n:0,w:0,box:-1};
+  r.n++;r.last=pick;r.ok=ok;r.t=Date.now();
+  if(ok){ if(r.box>=0){r.box++; r.due=r.box>=BOX.length?null:Date.now()+BOX[r.box]*DAY; if(r.box>=BOX.length)r.box=-1;} }
+  else{r.w++;r.box=0;r.due=Date.now()+BOX[0]*DAY;}
+  S.a[id]=r; if(!S.days.includes(today()))S.days.push(today()); save(); return ok;
+}
+function stats(){
+  const t={};TYPES.forEach(k=>t[k]={n:0,ok:0,all:0});
+  D.forEach(q=>{t[q.t].all++;const r=S.a[q.id];if(r){t[q.t].n++;if(r.ok)t[q.t].ok++;}});
+  return t;
+}
+function weakTypes(){
+  const t=stats();
+  return TYPES.map(k=>({k,acc:t[k].n?t[k].ok/t[k].n:null,n:t[k].n})).sort((a,b)=>(a.acc??.5)-(b.acc??.5)||a.n-b.n);
+}
+
+/* ---------- 總覽 ---------- */
+function renderHome(){
+  setTimeout(()=>window.__bkState&&window.__bkState(),0);
+  $('#grid').innerHTML=YEARS.map(y=>`<div class="row"><b>${y}</b><div class="dots">${D.filter(q=>q.y===y).map(q=>{const r=S.a[q.id];return `<button class="dot ${r?(r.ok?'ok':'bad'):''}" data-id="${q.id}" title="${y} 年第 ${q.n} 題・${esc(q.t)}" aria-label="${y} 年第 ${q.n} 題"></button>`}).join('')}</div></div>`).join('');
+  const done=Object.keys(S.a).filter(k=>BY[k]).length, ok=Object.entries(S.a).filter(([k,r])=>BY[k]&&r.ok).length;
+  const due=Object.values(S.a).filter(r=>r.due&&r.due<=Date.now()).length;
+  $('#kpis').innerHTML=`<div class="kpi"><div>${done}<small> / 210</small></div><small>已作答</small></div><div class="kpi"><div>${done?Math.round(ok/done*100):0}<small>%</small></div><small>目前正確率</small></div><div class="kpi"><div>${due}</div><small>今天該複習的錯題</small></div>`;
+  const t=stats();
+  $('#bars').innerHTML=TYPES.map(k=>{const a=t[k].n?Math.round(t[k].ok/t[k].n*100):null;return `<div class="b"><span>${k}</span><div class="track"><i class="${a!==null&&a<70?'weak':''}" style="width:${a??0}%"></i></div><span class="num">${a===null?'未練':a+'%'}</span></div>`}).join('');
+  const w=weakTypes().filter(x=>x.n>=3&&x.acc<.7).slice(0,2);
+  $('#weakmsg').textContent=w.length?`目前最需要補強：${w.map(x=>x.k).join('、')}。`:'每種題型做滿 3 題以上，這裡會告訴你哪一類最需要補。';
+}
+$('#grid').addEventListener('click',e=>{const b=e.target.closest('.dot');if(b)startQuiz([b.dataset.id],'練習');});
+$('#copySum').addEventListener('click',async()=>{
+  const t=stats(),done=Object.keys(S.a).filter(k=>BY[k]).length,ok=Object.entries(S.a).filter(([k,r])=>BY[k]&&r.ok).length;
+  const rc={};Object.values(S.a).forEach(r=>{if(!r.ok&&r.why)rc[r.why]=(rc[r.why]||0)+1});
+  const txt=`【會考國文刷題摘要】${today()}\n已作答 ${done}/210 題，正確率 ${done?Math.round(ok/done*100):0}%，練習天數 ${S.days.length} 天\n`+TYPES.map(k=>`${k}：${t[k].n?t[k].ok+'/'+t[k].n:'未練'}`).join('\n')+`\n主要錯因：${Object.entries(rc).sort((a,b)=>b[1]-a[1]).map(([k,v])=>k+' '+v+' 題').join('、')||'尚未標記'}`;
+  try{await navigator.clipboard.writeText(txt);$('#copyMsg').textContent='已複製，可以直接貼到 LINE 或表單。'}catch(e){$('#copyMsg').textContent='無法自動複製，請手動選取：\n'+txt}
+});
+
+/* ---------- 題型練習 ---------- */
+const F={type:new Set(),year:new Set(YEARS),scope:'全部',order:'依序'};
+function chips(el,items,isOn,onClick,counts){
+  el.innerHTML=items.map(v=>`<button class="chip ${isOn(v)?'on':''}" data-v="${esc(v)}">${esc(v)}${counts?`<small>${counts(v)}</small>`:''}</button>`).join('');
+  el.onclick=e=>{const b=e.target.closest('.chip');if(b){onClick(b.dataset.v);renderPractice();}};
+}
+function pool(){
+  let p=D.filter(q=>(!F.type.size||F.type.has(q.t))&&F.year.has(q.y));
+  if(F.scope==='沒做過')p=p.filter(q=>!S.a[q.id]);
+  if(F.scope==='做錯的')p=p.filter(q=>S.a[q.id]&&!S.a[q.id].ok);
+  return p;
+}
+function renderPractice(){
+  chips($('#fType'),TYPES,v=>F.type.has(v),v=>F.type.has(v)?F.type.delete(v):F.type.add(v),v=>D.filter(q=>q.t===v).length);
+  chips($('#fYear'),YEARS,v=>F.year.has(v),v=>{F.year.has(v)?F.year.delete(v):F.year.add(v)});
+  chips($('#fScope'),['全部','沒做過','做錯的'],v=>F.scope===v,v=>F.scope=v);
+  chips($('#fOrder'),['依序','隨機'],v=>F.order===v,v=>F.order=v);
+  const n=pool().length;$('#pcount').textContent=`共 ${n} 題`;$('#startP').disabled=!n;
+  $('#ptip').innerHTML=F.type.size===1?`<div class="tip"><b>${esc([...F.type][0])}解題訣竅：</b>${esc(TIPS[[...F.type][0]])}</div>${[...F.type][0]==='文言文'?wyBox([]):''}${KJT.includes([...F.type][0])&&[...F.type][0]!=='文言文'?kjBox(kjByType[[...F.type][0]],''):''}${[...F.type][0]==='字體六書'?TRICK:''}${[...F.type][0]==='標點語病'?`<div class="punc"><h4>標點符號王國口訣</h4><ul>${PUNC.map(p=>`<li><b>${p.k}</b>：${p.s}</li>`).join('')}</ul></div>`:''}`:'';
+}
+$('#startP').addEventListener('click',()=>{let ids=pool().map(q=>q.id);if(F.order==='隨機')ids=shuffle(ids);startQuiz(ids,'練習');});
+const shuffle=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+
+/* ---------- 每日五題 ---------- */
+function dailyIds(){
+  const now=Date.now(),out=[];
+  Object.entries(S.a).filter(([k,r])=>BY[k]&&r.due&&r.due<=now).sort((a,b)=>a[1].due-b[1].due).forEach(([k])=>out.length<3&&out.push(k));
+  const wt=weakTypes().map(x=>x.k);
+  for(const k of wt){if(out.length>=5)break;const c=shuffle(D.filter(q=>q.t===k&&!S.a[q.id]&&!out.includes(q.id)&&!q.g));if(c[0])out.push(c[0].id);}
+  if(out.length<5)shuffle(D.filter(q=>!S.a[q.id]&&!out.includes(q.id))).slice(0,5-out.length).forEach(q=>out.push(q.id));
+  return out;
+}
+let DAILY=[];
+function renderDaily(){
+  DAILY=dailyIds();
+  $('#dlist').innerHTML=DAILY.length?DAILY.map(id=>{const q=BY[id],r=S.a[id];return `<div style="padding:6px 0;border-bottom:1px solid var(--line)">${q.y} 年第 ${q.n} 題・${esc(q.t)}${r?'　<span style="color:var(--bad)">（複習錯題）</span>':''}</div>`}).join(''):'210 題全部做完了！可以到錯題本重練。';
+  $('#startD').disabled=!DAILY.length;
+}
+$('#startD').addEventListener('click',()=>startQuiz(DAILY,'每日五題'));
+
+/* ---------- 錯題本 ---------- */
+let RF='全部';
+function wrongIds(){return D.filter(q=>S.a[q.id]&&!S.a[q.id].ok).map(q=>q.id)}
+function renderReview(){
+  const w=wrongIds(),c={};w.forEach(id=>{const k=S.a[id].why||'未標記';c[k]=(c[k]||0)+1});
+  const keys=[...REASONS,'未標記'],max=Math.max(1,...Object.values(c));
+  $('#rbars').innerHTML=w.length?keys.filter(k=>c[k]).map(k=>`<div class="b"><span>${k}</span><div class="track"><i class="weak" style="width:${c[k]/max*100}%"></i></div><span class="num">${c[k]} 題</span></div>`).join(''):'<p class="note">還沒有錯題。</p>';
+  chips($('#rFilter'),['全部',...TYPES.filter(t=>w.some(id=>BY[id].t===t))],v=>RF===v,v=>{RF=v;renderReview()});
+  const list=w.filter(id=>RF==='全部'||BY[id].t===RF);
+  $('#rlist').innerHTML=list.length?`<div class="rl">${list.map(id=>{const q=BY[id],r=S.a[id];return `<button class="ri" data-id="${id}"><b>${q.y}-${q.n}</b><span>${esc(q.t)}・${esc(q.q.replace(/\s+/g,' ').slice(0,34)||'（圖片題）')}…</span><span class="rs">${esc(r.why||'未標記')}・錯 ${r.w} 次</span></button>`}).join('')}</div>`:'<div class="empty">這裡目前是空的。做錯的題目會自動收進來。</div>';
+  $('#startR').disabled=!list.length; $('#startR').onclick=()=>startQuiz(list,'錯題重練');
+}
+$('#rlist').addEventListener('click',e=>{const b=e.target.closest('.ri');if(b)startQuiz([b.dataset.id],'錯題重練');});
+
+
+/* ---------- 文言：原文範圍、逐句對照、字義 ---------- */
+function srcRegion(q){
+  if((q.p||'').replace(/\s/g,'').length>20)return {b:'p',t:q.p,end:q.p.length};
+  const qq=q.q||'',hA=qq.search(/[（(]A[)）]/);let head=hA>=0?qq.slice(0,hA):qq;head=head.replace(/\s+$/,'');
+  let end=head.length;
+  if(/[？?]$/.test(head)){end=Math.max(head.lastIndexOf('。',head.length-2),head.lastIndexOf('」',head.length-2),head.lastIndexOf('\n',head.length-2))+1}
+  return {b:'q',t:qq,end};
+}
+function sentences(t,from,to,keepOff){
+  const out=[];let st=from;
+  const push=(a,b)=>{const raw=t.slice(a,b);if(raw.replace(/[\s　]/g,'').length<2)return;const tr=raw.trim();if(/^(——|【注釋】|【甲】$|【乙】$|①)/.test(tr))return;const lead=raw.length-raw.trimStart().length;out.push({s:a+lead,e:b-1,o:tr})};
+  for(let i=from;i<to;i++){const c=t[i];
+    if(c==='\n'){push(st,i);st=i+1;continue}
+    if('。！？；?!'.includes(c)){let j=i+1;while(j<to&&'」』'.includes(t[j]))j++;push(st,j);st=j;i=j-1}}
+  push(st,to);return out;
+}
+function yuyi(q){
+  const pick=x=>{const i=(x.e||'').indexOf('【語譯】');return i>=0?x.e.slice(i+4).trim():''};
+  let t=pick(q); if(!t&&q.g){const sib=D.find(x=>x.g===q.g&&pick(x));if(sib)t=pick(sib)}
+  return t.replace(/^【甲】|^甲：/,'');
+}
+function duoPairs(q){
+  const tr=yuyi(q); if(!tr)return null;
+  const R=srcRegion(q),os=sentences(R.t,0,R.end),ts=sentences(tr,0,tr.length).map(x=>x.o);
+  if(!os.length||!ts.length)return null;
+  const len=x=>x.replace(/[\s　]/g,'').length,OL=os.reduce((a,x)=>a+len(x.o),0),TL=ts.reduce((a,x)=>a+len(x),0);
+  const buckets=os.map(()=>[]);
+  if(os.length===ts.length)ts.forEach((x,i)=>buckets[i].push(x));
+  else{let acc=0;const cum=os.map(x=>{const a=acc/OL;acc+=len(x.o);return [a,acc/OL]});let tacc=0;
+    ts.forEach(x=>{const mid=(tacc+len(x)/2)/TL;tacc+=len(x);let i=cum.findIndex(c=>mid>=c[0]&&mid<c[1]);if(i<0)i=os.length-1;buckets[i].push(x)})}
+  const pairs=[];os.forEach((o,i)=>{const t=buckets[i].join('');if(!t&&pairs.length){const p=pairs[pairs.length-1];p.o+=o.o;p.e=o.e}else pairs.push({b:R.b,s:o.s,e:o.e,o:o.o,t})});
+  if(pairs.length&&!pairs[0].t&&pairs[1]){pairs[1].o=pairs[0].o+pairs[1].o;pairs[1].s=pairs[0].s;pairs.shift()}
+  return pairs;
+}
+function glosses(q){
+  const out={p:[],q:[]},R=srcRegion(q),src=R.t,lim=R.b==='p'?src.length:R.end,seen=new Set();
+  const add=(w,g,ctx)=>{g=(g||'').split('／')[0];if(seen.has(w)||!g)return;let at=-1;
+    if(ctx){const c=src.indexOf(ctx);if(c>=0&&c<lim)at=c+ctx.indexOf(w)}
+    if(at<0&&w.length>=2){const c=src.indexOf(w);if(c>=0&&c<lim)at=c}
+    if(at<0)return;seen.add(w);out[R.b].push({s:at,e:at+w.length-1,g:`${w}：${g}`})};
+  const ctxs=[];for(const m of (q.q||'').matchAll(/[（(]([ABCD])[)）]\s*([^「\n（(]{0,14})「([^」]{1,4})」([^：:\n（(]{0,14})(?:[：:]\s*([^\n（(　]{1,20}))?/g))ctxs.push({L:m[1],ctx:(m[2]+m[3]+m[4]).replace(/\s/g,''),w:m[3],claim:m[5]});
+  const seg=L=>{const m=q.e.match(new RegExp('[（(]'+L+'[)）]([^（(\\n]{1,40})'));return m?m[1].replace(/[　\s]+$/,'').split(/[。　]/)[0]:''};
+  if(/字義|解釋|意義|詞語.*替換|當動詞/.test(q.q))ctxs.forEach(c=>{const g=c.L===q.a?(c.claim||''):seg(c.L);if(g&&g.length<=24)add(c.w,g,c.ctx)});
+  for(const m of q.e.matchAll(/(?:^|[\s　(（)）、。])([一-鿿]{1,2})：([^。\n　；「」]{1,24})/g)){
+    const w=m[1],g=m[2];if(/題幹|語譯|注釋|甲|乙|說明/.test(w))continue;const c=ctxs.find(x=>x.w.includes(w));add(w,g,c?c.ctx:null)}
+  return out;
+}
+
+/* ---------- 作答畫面 ---------- */
+let Q=null;
+const PM={'，':',','：':':','；':';','？':'?','！':'!','（':'(','）':')','、':','},SK=new Set([...' \n\t\u3000「」『』“”"\'⟦⟧']);
+function norm(t){let o='',ix=[];for(let i=0;i<t.length;i++){const c=t[i];if(SK.has(c))continue;o+=PM[c]||c;ix.push(i)}return [o,ix]}
+/* 從詳解抓「引文」，回原文找位置 */
+function findEv(q){
+  const quotes=[],R={p:[],q:[]};
+  const qq=q.q||'',hA=qq.search(/[（(]A[)）]/);let masked=qq;
+  if(hA>=0){const hD=qq.slice(hA).search(/[（(]D[)）]/);let end=qq.length;if(hD>=0){const nl=qq.indexOf('\n',hA+hD);end=nl>=0?nl:qq.length}
+    masked=qq.slice(0,hA)+'\u0000'.repeat(end-hA)+qq.slice(end)}
+  const tp=norm(q.p||''),tq=norm(masked);
+  /* 切出詳解中每個選項負責的段落 */
+  const B=[];let prevEnd=-9;
+  for(const m of q.e.matchAll(/[（(]([ABCD])[)）]/g)){
+    if(/選\s*$/.test(q.e.slice(Math.max(0,m.index-3),m.index)))continue;
+    const gap=q.e.slice(prevEnd,m.index);
+    if(B.length&&prevEnd>=0&&/^[\s　、]*$/.test(gap))B[B.length-1].o+=m[1]; else B.push({p:m.index,o:m[1]});
+    prevEnd=m.index+m[0].length;
+  }
+  const first=B.length?B[0].p:q.e.length, ga=(q.e.slice(0,first).match(/選\s*[（(]([ABCD])[)）]/)||[])[1]||'G';
+  const ownerAt=i=>{let o=ga;for(const b of B){if(b.p<=i)o=b.o;else break}return o};
+  for(const m of q.e.matchAll(/「([^「」]{3,160})」/g)){
+    const k=quotes.length,o=ownerAt(m.index),segs=m[1].split(/……|⋯⋯|…/).filter(x=>norm(x)[0].length>=4);
+    let hit=false;
+    for(const sg of segs){const ns=norm(sg)[0];
+      for(const [key,[nt,ix]] of [['p',tp],['q',tq]]){const at=nt.indexOf(ns);if(at>=0){let st=ix[at],en=ix[at+ns.length-1];
+        if(o.includes(q.a)){const src=key==='p'?(q.p||''):masked;while(st>0&&!/[。？！?!\n\u0000】]/.test(src[st-1]))st--;while(en<src.length-1&&!/[。？！?!\n\u0000]/.test(src[en]))en++;
+          while(/[\s　]/.test(src[st]||''))st++;}
+        R[key].push({s:st,e:en,k,ans:o.includes(q.a)});hit=true;break}}}
+    quotes.push({i:m.index,len:m[0].length,txt:m[0],hit,ev:segs.length>0,o,ans:o.includes(q.a),a:q.a});
+  }
+  for(const sTxt of (q.ev||[])){
+    const k=quotes.length,ns=norm(sTxt)[0];let hit=false;
+    for(const [key,[nt,ix]] of [['p',tp],['q',tq]]){const at=nt.indexOf(ns);if(at>=0){R[key].push({s:ix[at],e:ix[at+ns.length-1],k,ans:true});hit=true;break}}
+    quotes.push({i:null,manual:true,txt:'「'+sTxt+'」',hit,ev:true,o:q.a,ans:true,a:q.a});
+  }
+  return {quotes,R};
+}
+function markup(text,ranges,neg,QT,GL,AS){
+  const n=text.length,ev=new Array(n).fill(-1),ng=new Array(n).fill(false),gl=new Array(n).fill(-1),ul=new Array(n).fill(false),hd=new Array(n).fill(false);
+  {let on=false;for(let i=0;i<n;i++){const c=text[i];if(c==='⟦'){on=true;hd[i]=true}else if(c==='⟧'){on=false;hd[i]=true}else ul[i]=on}}
+  (GL||[]).forEach((r,gi)=>{for(let i=r.s;i<=r.e;i++)gl[i]=gi});
+  const oa=new Array(n).fill(false);if(AS)for(let i=AS.s;i<=AS.e;i++)oa[i]=true;
+  [...(ranges||[])].sort((a,b)=>(a.ans?1:0)-(b.ans?1:0)).forEach(r=>{for(let i=r.s;i<=r.e;i++)ev[i]=r.k});
+  if(neg){const h=text.search(/\(A\)|（A）/),end=h>0?h:text.length,st=Math.max(text.lastIndexOf('」',end),text.lastIndexOf('。',end-2),text.lastIndexOf('\n',end-2))+1,head=text.slice(st,end);for(const m of head.matchAll(NEG))for(let i=st+m.index;i<st+m.index+m[0].length;i++)ng[i]=true}
+  let out='',i=0;
+  while(i<n){let j=i;while(j<n&&ev[j]===ev[i]&&ng[j]===ng[i]&&gl[j]===gl[i]&&oa[j]===oa[i]&&ul[j]===ul[i]&&hd[j]===hd[i])j++;let seg=hd[i]?'':esc(text.slice(i,j));
+    if(ul[i])seg=`<u class="ul">${seg}</u>`;
+    if(oa[i])seg=`<span class="optans o${AS.L}">${seg}</span>`;
+    if(gl[i]>=0)seg=`<span class="gl" data-g="${esc(GL[gl[i]].g)}" tabindex="0">${seg}</span>`;
+    if(ng[i])seg=`<mark class="neg">${seg}</mark>`;
+    if(ev[i]>=0){const x=QT[ev[i]],o=x.ans?x.a:x.o[0],lab=(i===0||ev[i-1]!==ev[i])&&o!=='G'?`<sup class="ol o${o}">${o}${x.ans?' ✓':''}</sup>`:'';seg=`<mark class="ev o${o} ${x.ans?'ans':''}" data-k="${ev[i]}" data-s="${i}" title="點一下看這句白話">${lab}${seg}</mark>`}
+    out+=seg;i=j}
+  return out;
+}
+function ansSpan(q){
+  const qq=q.q||'',hA=qq.search(/[（(]A[)）]/);if(hA<0)return null;
+  const re=new RegExp('[（(]'+q.a+'[)）]','g');re.lastIndex=hA;const m=re.exec(qq);if(!m)return null;
+  const rest=qq.slice(m.index+m[0].length),nx=rest.search(/[（(][ABCD][)）]|\n/);
+  let e=m.index+m[0].length+(nx>=0?nx:rest.length)-1;while(e>m.index&&/[\s　。]/.test(qq[e]))e--;
+  return {s:m.index,e,L:q.a};
+}
+function expHtml(q,E){
+  let out='',p=0;
+  const ob=t=>esc(t).replace(/[（(]([ABCD])[)）]/g,'<span class="ob o$1">($1)</span>');
+  for(const x of E.quotes){if(x.manual)continue;out+=ob(q.e.slice(p,x.i));
+    out+=x.hit?`<span class="evq o${x.ans?x.a:x.o[0]}" role="button" tabindex="0" data-k="${E.quotes.indexOf(x)}" title="跳到原文">${esc(x.txt)}</span>`:(x.ev&&(q.pi||q.qi||[]).length?`<span class="evn">${esc(x.txt)}</span>`:esc(x.txt));
+    p=x.i+x.len}
+  return out+ob(q.e.slice(p));
+}
+const imgs=a=>(a||[]).map(s=>`<img src="${esc(s)}" alt="題目附圖" loading="lazy">`).join('');
+function startQuiz(ids,label,exam){
+  Q={f:'all',armed:false,ids,i:0,label,exam:!!exam,picks:{},t0:Date.now(),end:exam?Date.now()+70*60e3:0,submitted:false};
+  location.hash='#quiz'; renderQuiz();
+}
+function renderQuiz(){
+  if(!Q){location.hash='#home';return}
+  const id=Q.ids[Q.i],q=BY[id],pick=Q.picks[id],shown=!Q.exam&&pick||Q.submitted;
+  const PAIRS=shown?duoPairs(q):null, ys=q.e.indexOf('【語譯】'), qv=PAIRS&&ys>=0?Object.assign({},q,{e:q.e.slice(0,ys).trim()}):q;
+  const GLS=shown?glosses(q):{p:[],q:[]}; Q.pairs=PAIRS; Q.open=Q.open||new Set();
+  const E=findEv(qv),evOn=shown&&!S.evOff,fl=Q.f||'all',keep=r=>fl==='all'||E.quotes[r.k].o.includes(fl),R=evOn?{p:E.R.p.filter(keep),q:E.R.q.filter(keep)}:{p:[],q:[]};
+  const owners=[...new Set(E.quotes.filter(x=>x.hit).flatMap(x=>x.o.split('')))].filter(o=>o!=='G').sort();
+  const nHit=E.quotes.filter(x=>x.hit).length,nImg=E.quotes.filter(x=>!x.hit&&x.ev).length&&((q.pi||[]).length||(q.qi||[]).length);
+  const pas=(q.p||(q.pi&&q.pi.length))?`<details class="passage" open><summary>閱讀文章（${esc(q.g?q.g.split('-')[1].replace('~','～')+' 題共用':'本題資料')}）</summary><div class="pt"><div class="txt">${markup(q.p||'',R.p,false,E.quotes,GLS.p)}</div>${imgs(q.pi)}</div></details>`:'';
+  let fb='';
+  if(shown){
+    const ok=pick===q.a, r=S.a[id];
+    fb=`<div class="res ${ok?'ok':'bad'}">${pick?(ok?'答對了':'答錯了'):'沒作答'}，正確答案是 ${q.a}</div>
+    <div class="exp">${nHit?`<button class="evtog" id="evtog">${S.evOff?'顯示':'隱藏'}原文塗亮</button>`:''}${nHit&&!S.evOff&&owners.length?`<div class="evleg"><span>證據顏色：</span><button data-f="all" class="${fl==='all'?'on':''}">全部</button>${owners.map(o=>`<button data-f="${o}" class="o${o} ${fl===o?'on':''}">${o}${o===q.a?' ✓':''}</button>`).join('')}</div>`:''}<div class="txt">${expHtml(qv,E)}</div>${E.quotes.some(x=>x.manual&&x.hit)?`<div class="manev"><b>正解 ${q.a} 的原文證據：</b>${E.quotes.map((x,k)=>x.manual&&x.hit?`<span class="evq o${q.a}" role="button" tabindex="0" data-k="${k}" title="跳到原文">${esc(x.txt)}</span>`:'').join('、')}</div>`:''}${PAIRS?`<div class="duo"><div class="duohd"><b>原文・白話逐句對照</b><span class="note">先自己試著翻，再點開對照</span><button class="btn sm" id="duoall">${PAIRS.every((_,i)=>Q.open.has(i))?'全部收起':'全部打開'}</button></div>${PAIRS.map((p,i)=>`<div class="pair" data-i="${i}"><div class="po">${esc(p.o.replace(/[⟦⟧]/g,''))}</div><button class="pt2" data-i="${i}">${Q.open.has(i)?'收起白話':'看白話'}</button><div class="pw" ${Q.open.has(i)?'':'hidden'}>${esc(p.t)}</div></div>`).join('')}<p class="note" style="margin:6px 0 0">對照是依句子位置自動配對，偶爾會差一句，請以整體文意為準。</p></div>`:''}${GLS.p.length+GLS.q.length?`<p class="evnote">原文中有虛線底線的字，點一下可以看字義。</p>`:''}${nHit&&!S.evOff?`<p class="evnote">有底色的引文已在原文用同色塗亮，前面的字母是它支持或推翻的選項；點引文就跳過去對照。</p>`:''}${nImg?`<p class="evnote">本題原文是圖片，標底色的句子請到上方圖片裡找。</p>`:''}${imgs(q.ei)}${q.tb?`<div class="tb">對應課文：${esc(q.tb)}</div>`:''}</div>
+    ${ok?'':`<div class="why"><p>這題為什麼錯？選一個最接近的：</p><div class="chips" id="why">${REASONS.map(k=>`<button class="chip ${r&&r.why===k?'on':''}" data-v="${k}">${k}</button>`).join('')}</div></div>`}
+    <div class="tip"><b>${esc(q.t)}訣竅：</b>${esc(TIPS[q.t])}</div>${q.t==='文言文'?wyBox(wySteps(q)):KJT.includes(q.t)?kjBox(kjRow(q),'這題適用亮起來的那一行'):''}${isScript(q)?TRICK:''}${puncBox(puncFor(q))}`;
+  }
+  const last=Q.i===Q.ids.length-1;
+  $('#quiz').innerHTML=`
+  <div class="qhead"><span class="tag">${esc(Q.label)}</span><span>${q.y} 年第 ${q.n} 題・${esc(q.t)}</span>${Q.exam&&!Q.submitted?'<span class="timer" id="timer"></span>':''}<span class="prog">${Q.i+1} / ${Q.ids.length}</span></div>
+  ${pas}
+  <div class="qbox"><div class="txt">${(shown?markup(q.q,R.q,true,E.quotes,GLS.q,ansSpan(q)).replace(/\(([ABCD])\)/g,'<span class="ob o$1">($1)</span>'):markup(q.q,[],true,E.quotes))}</div>${imgs(q.qi)}
+    <div class="opts" role="group" aria-label="選擇答案">${['A','B','C','D'].map(L=>{let c='';if(shown){if(L===q.a)c='right';else if(L===pick)c='wrong'}else if(L===pick)c='pick';return `<button class="opt ${c}" data-l="${L}" ${shown?'disabled':''} aria-label="選 ${L}">${L}</button>`}).join('')}</div>
+    ${fb}
+  </div>
+  <div class="acts">
+    <button class="btn" id="prev" ${Q.i?'':'disabled'}>上一題</button>
+    ${Q.exam&&!Q.submitted?`<button class="btn" id="next" ${last?'disabled':''}>下一題</button><button class="btn pri" id="submit">交卷</button>`:`<button class="btn pri" id="next">${last?'完成':'下一題'}</button>`}
+  </div>
+  ${Q.exam?`<div class="sheetnav">${Q.ids.map((x,k)=>{const qq=BY[x],p=Q.picks[x];let cls=p?'done':'';if(Q.submitted)cls=p===qq.a?'done':'';return `<button class="${cls} ${k===Q.i?'cur':''}" data-k="${k}" style="${Q.submitted&&p!==qq.a?'background:var(--bad);border-color:var(--bad);color:#fff':''}">${qq.n}</button>`}).join('')}</div>`:''}`;
+  window.scrollTo({top:0}); tick();
+}
+$('#quiz').addEventListener('click',e=>{
+  const o=e.target.closest('.opt'), id=Q&&Q.ids[Q.i];
+  if(o&&!o.disabled){Q.picks[id]=o.dataset.l; if(!Q.exam)record(id,o.dataset.l); renderQuiz(); if(!Q.exam){const r=$('.res');r&&r.scrollIntoView({block:'center'})} return;}
+  const eq=e.target.closest('.evq'); if(eq){const m=$(`mark.ev[data-k="${eq.dataset.k}"]`);if(m){const d=m.closest('details');if(d)d.open=true;m.scrollIntoView({block:'center',behavior:'smooth'});m.classList.remove('flash');void m.offsetWidth;m.classList.add('flash')}return;}
+  const gp=document.querySelector('.gpop'); if(gp)gp.remove();
+  const g=e.target.closest('.gl'); if(g){const r=g.getBoundingClientRect(),b=document.createElement('div');b.className='gpop';b.textContent=g.dataset.g;document.body.appendChild(b);b.style.left=Math.max(8,Math.min(r.left+scrollX,innerWidth-276))+'px';b.style.top=(r.bottom+scrollY+6)+'px';return;}
+  const pb=e.target.closest('.pt2'); if(pb){const i=+pb.dataset.i,row=pb.parentElement,w=row.querySelector('.pw');if(Q.open.has(i)){Q.open.delete(i);w.hidden=true;pb.textContent='看白話'}else{Q.open.add(i);w.hidden=false;pb.textContent='收起白話'}return;}
+  if(e.target.id==='duoall'){const all=Q.pairs.every((_,i)=>Q.open.has(i));Q.open=all?new Set():new Set(Q.pairs.map((_,i)=>i));document.querySelectorAll('.pair').forEach(r=>{const i=+r.dataset.i,o=Q.open.has(i);r.querySelector('.pw').hidden=!o;r.querySelector('.pt2').textContent=o?'收起白話':'看白話'});e.target.textContent=all?'全部打開':'全部收起';return;}
+  const mk=e.target.closest('mark.ev'); if(mk&&Q.pairs){const b=mk.closest('.passage')?'p':'q',st=+mk.dataset.s,i=Q.pairs.findIndex(p=>p.b===b&&st>=p.s&&st<=p.e+1);
+    if(i>=0){const row=$(`.pair[data-i="${i}"]`);Q.open.add(i);row.querySelector('.pw').hidden=false;row.querySelector('.pt2').textContent='收起白話';row.scrollIntoView({block:'center',behavior:'smooth'});row.classList.remove('flash');void row.offsetWidth;row.classList.add('flash')}return;}
+  const lf=e.target.closest('.evleg button'); if(lf){Q.f=lf.dataset.f;renderQuiz();const x=$('.exp');x&&x.scrollIntoView({block:'start'});return;}
+  if(e.target.id==='evtog'){S.evOff=!S.evOff;save();renderQuiz();return;}
+  const w=e.target.closest('#why .chip'); if(w){S.a[id].why=w.dataset.v;save();renderQuiz();return;}
+  const k=e.target.closest('.sheetnav button'); if(k){Q.i=+k.dataset.k;Q.open=new Set();renderQuiz();return;}
+  if(e.target.id==='prev'){Q.i--;Q.f='all';Q.open=new Set();renderQuiz();}
+  if(e.target.id==='next'){ if(Q.i<Q.ids.length-1){Q.i++;Q.f='all';Q.open=new Set();renderQuiz();} else finish(); }
+  if(e.target.id==='submit'){const left=Q.ids.filter(x=>!Q.picks[x]).length; if(left&&!Q.armed){Q.armed=true;e.target.textContent=`還有 ${left} 題沒寫，確定交卷？`;return;} submitExam();}
+  const im=e.target.closest('.qbox img,.pt img'); if(im){$('#zoom img').src=im.src;$('#zoom').classList.add('on');}
+});
+$('#quiz').addEventListener('keydown',e=>{if(e.key==='Enter'&&(e.target.classList.contains('evq')||e.target.classList.contains('gl')))e.target.click()});
+$('#zoom').addEventListener('click',e=>{if(e.target.tagName!=='IMG')$('#zoom').classList.remove('on')});
+document.addEventListener('keydown',e=>{if(e.key==='Escape')$('#zoom').classList.remove('on')});
+function submitExam(){
+  Q.submitted=true; Q.ids.forEach(id=>{if(Q.picks[id])record(id,Q.picks[id])}); finish();
+}
+function finish(){
+  const ids=Q.ids, right=ids.filter(id=>Q.picks[id]===BY[id].a).length, n=ids.length;
+  let lv='';
+  if(Q.exam&&n===42) lv=right>=40?'A++':right>=36?'A':right>=17?'B':'C';
+  const byT={};ids.forEach(id=>{const t=BY[id].t;byT[t]=byT[t]||{n:0,ok:0};byT[t].n++;if(Q.picks[id]===BY[id].a)byT[t].ok++});
+  const wrong=ids.filter(id=>Q.picks[id]!==BY[id].a);
+  const mins=Math.round((Date.now()-Q.t0)/60e3);
+  $('#quiz').innerHTML=`<span class="qhead"><span class="tag">${esc(Q.label)}・結果</span></span>
+  <div class="sheet" style="margin-top:14px"><div class="score">${right} <small style="font-size:.4em;color:var(--mute)">/ ${n} 題</small></div>
+  <p class="lead">${lv?`估計等級 <b style="color:var(--card)">${lv}</b>（依 115 年對照表）・`:''}用時約 ${mins} 分鐘${Q.exam?'，會考是 70 分鐘':''}</p>
+  <div class="bars" style="margin-top:12px">${Object.entries(byT).map(([k,v])=>`<div class="b"><span>${k}</span><div class="track"><i class="${v.ok/v.n<.7?'weak':''}" style="width:${v.ok/v.n*100}%"></i></div><span class="num">${v.ok}/${v.n}</span></div>`).join('')}</div></div>
+  <div class="acts">${wrong.length?`<button class="btn pri" id="revW">看錯的 ${wrong.length} 題詳解</button>`:''}<a class="btn" href="#home">回總覽並備份進度</a></div>`;
+  const rw=$('#revW'); if(rw)rw.onclick=()=>{ if(Q.exam){Q.ids=wrong;Q.i=0;Q.label='整卷檢討';renderQuiz();} else startQuiz(wrong,'錯題重練'); };
+}
+function tick(){const t=$('#timer');if(!t||!Q||!Q.exam||Q.submitted)return;const s=Math.max(0,Math.round((Q.end-Date.now())/1e3));t.textContent=`剩 ${Math.floor(s/60)}:${String(s%60).padStart(2,'0')}`;if(s<=300)t.style.color='var(--bad)';if(!s)submitExam();}
+setInterval(tick,1000);
+
+/* ---------- 整卷 ---------- */
+function renderExam(){
+  $('#eYear').innerHTML=YEARS.map(y=>{const done=D.filter(q=>q.y===y&&S.a[q.id]).length;return `<button class="chip" data-v="${y}">${y} 年<small>已做 ${done}/42</small></button>`}).join('');
+  $('#eYear').onclick=e=>{const b=e.target.closest('.chip');if(b)startQuiz(D.filter(q=>q.y===b.dataset.v).map(q=>q.id),b.dataset.v+' 年整卷',true);};
+}
+
+
+/* ---------- 封面說明 ---------- */
+{const h=$('#howto');try{if(localStorage.getItem('kk-howto')==='1'){h.open=false;h.querySelector('summary').textContent='使用說明（紀錄保存、加到主畫面）'}}catch(e){}
+ $('#howtoOk').addEventListener('click',()=>{h.open=false;h.querySelector('summary').textContent='使用說明（紀錄保存、加到主畫面）';try{localStorage.setItem('kk-howto','1')}catch(e){}});
+ if(/\bLine\/|FBAN|FBAV|Instagram|MicroMessenger/i.test(navigator.userAgent))$('#inapp').hidden=false;}
+
+/* ---------- 進度碼 ---------- */
+{
+const STORE_OK=(()=>{try{localStorage.setItem('kk-t','1');const v=localStorage.getItem('kk-t');localStorage.removeItem('kk-t');return v==='1'}catch(e){return false}})();
+if(!STORE_OK)$('#noStore').hidden=false;
+$('#goBk').addEventListener('click',()=>$('#bk').scrollIntoView({behavior:'smooth',block:'start'}));
+const AL='0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz-_.~!*()$@';
+const ymd=d=>d.getFullYear()*10000+(d.getMonth()+1)*100+d.getDate();
+function makeCode(){
+  const body=D.map(q=>{const r=S.a[q.id];if(!r)return AL[0];const why=Math.max(0,REASONS.indexOf(r.why)+1),box=r.box>=0?Math.min(4,r.box+1):0;return AL[1+(r.ok?35:0)+why*5+box]}).join('');
+  return `KG1.${ymd(new Date())}.${S.days.length}.${body}`;
+}
+function readCode(code){
+  const m=String(code).replace(/\s/g,'').match(/^KG1\.(\d{8})\.(\d+)\.(.+)$/);if(!m)throw new Error('格式不對');
+  const body=m[3];if(body.length!==D.length)throw new Error('長度不對');
+  const y=+m[1].slice(0,4),mo=+m[1].slice(4,6)-1,dd=+m[1].slice(6,8),t0=new Date(y,mo,dd).getTime();let n=0;
+  D.forEach((q,i)=>{const v=AL.indexOf(body[i]);if(v<=0)return;const x=v-1,ok=x>=35,rest=x%35,why=Math.floor(rest/5),box=rest%5;
+    const old=S.a[q.id]||{n:0,w:0};S.a[q.id]={n:Math.max(1,old.n||0),w:ok?(old.w||0):Math.max(1,old.w||0),ok,last:'',t:t0,why:why?REASONS[why-1]:old.why,box:box?box-1:-1,due:box?t0+BOX[box-1]*DAY:null};n++});
+  const days=+m[2];while(S.days.length<days)S.days.push('還原-'+S.days.length);
+  save();return n;
+}
+function bkState(){const done=Object.keys(S.a).filter(k=>BY[k]).length;$('#bkState').textContent=(S.lastBk?`上次備份：${S.lastBk}。`:'還沒有備份過。')+`目前已作答 ${done} 題。`}
+$('#bkMake').addEventListener('click',async()=>{const c=makeCode();$('#bkCode').value=c;$('#bkOut').hidden=false;$('#bkIn').hidden=true;S.lastBk=today();save();bkState();
+  try{await navigator.clipboard.writeText(c);$('#bkMsg').textContent='已複製！貼到 LINE 的 Keep 或傳給自己存起來。'}catch(e){$('#bkMsg').textContent='請長按下面的文字全選、複製，存到 LINE 的 Keep。';$('#bkCode').select()}});
+$('#bkOpen').addEventListener('click',()=>{$('#bkIn').hidden=!$('#bkIn').hidden;$('#bkOut').hidden=true});
+$('#bkGo').addEventListener('click',()=>{try{const n=readCode($('#bkPaste').value);$('#bkRes').textContent=`還原完成，共 ${n} 題的紀錄。`;renderHome();bkState()}catch(e){$('#bkRes').textContent='這串進度碼讀不出來（'+e.message+'），請確認有完整複製。'}});
+window.addEventListener('hashchange',()=>{if(location.hash==='#home'||!location.hash)bkState()});
+setTimeout(bkState,0);window.__bkState=bkState;
+}
+/* ---------- 路由 ---------- */
+const VIEWS={home:renderHome,practice:renderPractice,daily:renderDaily,exam:renderExam,review:renderReview,quiz:renderQuiz};
+function route(){
+  let h=location.hash.slice(1); if(!VIEWS[h])h='home'; if(h==='quiz'&&!Q)h='home';
+  document.querySelectorAll('.view').forEach(v=>v.classList.toggle('on',v.id==='v-'+h));
+  document.querySelectorAll('#nav a').forEach(a=>a.classList.toggle('on',a.getAttribute('href')==='#'+h));
+  VIEWS[h]();
+}
+window.addEventListener('hashchange',route);
+$('#grid').innerHTML='<p class="note">載入題庫中…</p>';
+fetch('data.json').then(r=>r.json()).then(d=>{D=d;d.forEach(q=>BY[q.id]=q);route();}).catch(()=>{$('#grid').innerHTML='<p class="note">題庫載入失敗，請重新整理頁面。</p>'});
+}
+
+/* ---------- 離線 App 與持久儲存 ---------- */
+try{if('serviceWorker' in navigator&&location.protocol.startsWith('http'))navigator.serviceWorker.register('sw.js')}catch(e){}
+try{navigator.storage&&navigator.storage.persist&&navigator.storage.persist()}catch(e){}
+</script>
+</body>
+</html>
