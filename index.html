@@ -100,15 +100,19 @@ main{padding-block:clamp(20px,4vw,44px) 60px}
 <section class="view" id="v-home">
   <h1 style="font-size:clamp(28px,4.5vw,44px)">111～115 年會考國文，210 題一張答案卡</h1>
   <p class="lead">每一格是一題。做過的題目會劃上：深色是答對，紅色是答錯。弱點題型會在右邊亮紅燈，每日五題會優先幫你補。</p>
-  <div class="inapp" id="noStore" hidden><b>這台裝置不能自動保存作答紀錄，關掉網頁紀錄就會消失。</b><br>練習完請按「備份進度」，把進度碼存起來，下次貼上就能接著寫。<br><button class="btn sm" id="goBk" style="margin-top:8px;background:#fff;color:var(--bad);border-color:#fff">前往備份 ↓</button></div>
-  <div class="inapp" id="inapp" hidden><b>你現在是從 LINE 開的，作答紀錄可能不會保存。</b><br>請點右上角「⋯」或「⋮」，選「用瀏覽器開啟」（iPhone 是「在 Safari 中開啟」）。</div>
+  <div class="inapp" id="noStore" hidden><b>這裡存不了作答紀錄。</b><br>請照下面「第一次用」的步驟，用 Safari 或 Chrome 打開，再放到手機桌面。<button id="goBk" hidden></button></div>
+  <div class="inapp" id="inapp" hidden><b>你現在是從 LINE 開的，作答紀錄不會保存。</b><br>請照下面「第一次用」的步驟：長按複製網址 → 到 Safari 或 Chrome 貼上 → 放到手機桌面。</div>
   <details class="howto" id="howto" open>
-    <summary>使用前看一下（2 點）</summary>
+    <summary>第一次用：把刷題本放到手機桌面（做一次就好）</summary>
+    <p style="margin:6px 0 4px;font-size:15px"><b>放到桌面後，作答紀錄會一直存在這支手機。</b>以後都從桌面的橘色「國」圖示打開。</p>
     <ol>
-      <li><b>紀錄會自動存在這支手機。</b>換手機或清除瀏覽資料前，先按「備份進度」，把進度碼存到 LINE 的 Keep；到新手機按「還原進度」貼上就好。不要用無痕模式。</li>
-      <li><b>加到主畫面，變成 App，沒網路也能刷題：</b>
-        <span class="os">iPhone（Safari）：按下方「分享」<span class="k">□↑</span> →「加入主畫面」</span>
-        <span class="os">Android（Chrome）：按右上角 <span class="k">⋮</span> →「加到主畫面」</span></li>
+      <li><b>複製網址：</b>在 LINE 裡<b>長按</b>老師傳的網址 →「複製」。<span class="os">不要直接點開，LINE 裡面沒辦法放到桌面。</span></li>
+      <li><b>打開手機的瀏覽器：</b><span class="os">iPhone：打開 <b>Safari</b>（藍色指南針）</span><span class="os">Android：打開 <b>Chrome</b></span></li>
+      <li><b>貼上網址：</b>點最上面（iPhone 可能在最下面）的網址列 → 長按 →「貼上並前往」。</li>
+      <li><b>放到桌面：</b>
+        <span class="os">iPhone：按「分享」<span class="k">□↑</span>（找不到就先按 <span class="k">⋯</span>）→ 往下滑 →「加入主畫面」→ 右上角「加入」</span>
+        <span class="os">Android：按右上角 <span class="k">⋮</span> →「加到主畫面」或「安裝應用程式」→「安裝」</span></li>
+      <li><b>回到手機桌面，點橘色「國」圖示開始刷題。</b><span class="os">不要用無痕模式；不要再從 LINE 點開來寫。</span></li>
     </ol>
     <button class="btn sm" id="howtoOk">知道了，收起</button>
   </details>
@@ -135,7 +139,7 @@ main{padding-block:clamp(20px,4vw,44px) 60px}
       <div class="sheet"><h3>各題型正確率</h3><div class="bars" id="bars"></div>
         <p class="note" id="weakmsg" style="margin:10px 0 0"></p></div>
       <div class="acts"><a class="btn pri" href="#daily">開始今天的五題</a><button class="btn" id="copySum">複製學習摘要給老師</button></div>
-      <div class="sheet bk" id="bk">
+      <div class="sheet bk" id="bk" hidden>
         <h3>進度碼（換裝置、紀錄不見時用）</h3>
         <p class="note" id="bkState" style="margin:0 0 10px"></p>
         <div class="acts" style="margin-top:0"><button class="btn pri sm" id="bkMake">備份進度</button><button class="btn sm" id="bkOpen">還原進度</button></div>
@@ -644,7 +648,7 @@ function finish(){
   <div class="sheet" style="margin-top:14px"><div class="score">${right} <small style="font-size:.4em;color:var(--mute)">/ ${n} 題</small></div>
   <p class="lead">${lv?`估計等級 <b style="color:var(--card)">${lv}</b>（依 115 年對照表）・`:''}用時約 ${mins} 分鐘${Q.exam?'，會考是 70 分鐘':''}</p>
   <div class="bars" style="margin-top:12px">${Object.entries(byT).map(([k,v])=>`<div class="b"><span>${k}</span><div class="track"><i class="${v.ok/v.n<.7?'weak':''}" style="width:${v.ok/v.n*100}%"></i></div><span class="num">${v.ok}/${v.n}</span></div>`).join('')}</div></div>
-  <div class="acts">${wrong.length?`<button class="btn pri" id="revW">看錯的 ${wrong.length} 題詳解</button>`:''}<a class="btn" href="#home">回總覽並備份進度</a></div>`;
+  <div class="acts">${wrong.length?`<button class="btn pri" id="revW">看錯的 ${wrong.length} 題詳解</button>`:''}<a class="btn" href="#home">回總覽</a></div>`;
   const rw=$('#revW'); if(rw)rw.onclick=()=>{ if(Q.exam){Q.ids=wrong;Q.i=0;Q.label='整卷檢討';renderQuiz();} else startQuiz(wrong,'錯題重練'); };
 }
 function tick(){const t=$('#timer');if(!t||!Q||!Q.exam||Q.submitted)return;const s=Math.max(0,Math.round((Q.end-Date.now())/1e3));t.textContent=`剩 ${Math.floor(s/60)}:${String(s%60).padStart(2,'0')}`;if(s<=300)t.style.color='var(--bad)';if(!s)submitExam();}
@@ -658,8 +662,8 @@ function renderExam(){
 
 
 /* ---------- 封面說明 ---------- */
-{const h=$('#howto');try{if(localStorage.getItem('kk-howto')==='1'){h.open=false;h.querySelector('summary').textContent='使用說明（紀錄保存、加到主畫面）'}}catch(e){}
- $('#howtoOk').addEventListener('click',()=>{h.open=false;h.querySelector('summary').textContent='使用說明（紀錄保存、加到主畫面）';try{localStorage.setItem('kk-howto','1')}catch(e){}});
+{const h=$('#howto');try{if(localStorage.getItem('kk-howto')==='1'){h.open=false;h.querySelector('summary').textContent='使用說明（放到手機桌面）'}}catch(e){}
+ $('#howtoOk').addEventListener('click',()=>{h.open=false;h.querySelector('summary').textContent='使用說明（放到手機桌面）';try{localStorage.setItem('kk-howto','1')}catch(e){}});
  if(/\bLine\/|FBAN|FBAV|Instagram|MicroMessenger/i.test(navigator.userAgent))$('#inapp').hidden=false;}
 
 /* ---------- 進度碼 ---------- */
